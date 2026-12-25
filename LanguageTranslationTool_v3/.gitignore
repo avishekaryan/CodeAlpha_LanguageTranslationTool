@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+*.db
+*.pt
+*.mp4
+history.json
+screenshot_*.png
+.env
+/.env.example

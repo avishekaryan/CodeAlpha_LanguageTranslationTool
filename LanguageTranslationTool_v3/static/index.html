@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language Translation Tool</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>Language Translator</h1>
+  <div class="header-right">
+    <label class="inline">Engine
+      <select id="provider" aria-label="Translation engine"></select>
+    </label>
+    <button id="themeBtn" class="icon" title="Toggle dark mode" aria-label="Toggle dark mode">&#9680;</button>
+  </div>
+</header>
+
+<main>
+  <div class="langbar">
+    <select id="source" aria-label="Source language"></select>
+    <button id="swapBtn" class="icon" title="Swap languages" aria-label="Swap languages">&#8644;</button>
+    <select id="target" aria-label="Target language"></select>
+  </div>
+
+  <div class="panes">
+    <section class="pane">
+      <textarea id="input" placeholder="Type or paste text here..." aria-label="Text to translate"></textarea>
+      <div class="toolbar">
+        <button id="micBtn" class="icon" title="Speak your text" aria-label="Voice input">&#127908;</button>
+        <button id="speakInBtn" class="icon" title="Listen" aria-label="Listen to input">&#128266;</button>
+        <label class="file icon" title="Translate a .txt file">&#128193;<input id="fileInput" type="file" accept=".txt" hidden></label>
+        <button id="clearBtn" class="icon" title="Clear" aria-label="Clear">&#10005;</button>
+        <span id="detected" class="badge" hidden></span>
+        <span id="counter" class="muted">0 / 20000</span>
+      </div>
+    </section>
+    <section class="pane">
+      <div id="output" class="output" aria-live="polite" tabindex="0"></div>
+      <div class="toolbar">
+        <button id="copyBtn" class="icon" title="Copy" aria-label="Copy translation">&#128203;</button>
+        <button id="speakBtn" class="icon" title="Listen" aria-label="Listen to translation">&#128266;</button>
+        <button id="downloadBtn" class="icon" title="Download .txt" aria-label="Download translation">&#11015;</button>
+        <span id="meta" class="muted"></span>
+      </div>
+    </section>
+  </div>
+
+  <div class="actions">
+    <button id="translateBtn" class="primary">Translate <small>(Ctrl+Enter)</small></button>
+    <label class="inline"><input type="checkbox" id="auto"> Auto-translate while typing</label>
+  </div>
+
+  <section class="history">
+    <div class="history-head">
+      <h2>History</h2>
+      <button id="clearHistory" class="link">Clear history</button>
+    </div>
+    <ul id="historyList"></ul>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

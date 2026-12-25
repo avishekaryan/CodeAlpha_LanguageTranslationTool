@@ -1,0 +1,36 @@
+:root{--bg:#f4f6fb;--card:#fff;--text:#1d2433;--muted:#6b7385;--accent:#2563eb;--border:#d8deea;--out:#f0f4ff}
+:root[data-theme=dark]{--bg:#0f1420;--card:#192032;--text:#e6e9f2;--muted:#8d97ad;--accent:#6aa0ff;--border:#2b3550;--out:#141b2c}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:var(--card);border-bottom:1px solid var(--border)}
+h1{font-size:1.25rem;margin:0}h2{font-size:1rem;margin:0}
+main{max-width:1000px;margin:20px auto;padding:0 16px}
+.header-right,.langbar,.actions,.toolbar,.history-head{display:flex;align-items:center;gap:10px}
+.langbar{justify-content:center;margin-bottom:14px}
+select{padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-size:.95rem;min-width:170px}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.panes{grid-template-columns:1fr}.langbar select{min-width:0;flex:1}}
+.pane{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;flex-direction:column}
+textarea,.output{width:100%;min-height:200px;border:none;outline:none;resize:vertical;background:transparent;color:var(--text);font:inherit;font-size:1.05rem;line-height:1.5}
+.output{white-space:pre-wrap;background:var(--out);border-radius:8px;padding:8px;overflow:auto}
+.toolbar{margin-top:8px}
+.toolbar .muted:last-child{margin-left:auto}
+button{cursor:pointer;font:inherit}
+button.icon,label.icon{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:8px;padding:6px 10px;cursor:pointer;line-height:1}
+button.icon:hover,label.icon:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:12px 28px;font-size:1rem;font-weight:600}
+button.primary:disabled{opacity:.6;cursor:wait}
+button.primary small{font-weight:400;opacity:.8}
+button.link{background:none;border:none;color:var(--accent);padding:0}
+.actions{justify-content:center;margin:18px 0}
+.inline{display:flex;gap:6px;align-items:center;font-size:.9rem;color:var(--muted)}
+.muted{color:var(--muted);font-size:.85rem}
+.badge{background:var(--out);border:1px solid var(--border);border-radius:99px;padding:3px 10px;font-size:.8rem}
+.history{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px}
+.history-head{justify-content:space-between;margin-bottom:8px}
+#historyList{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto}
+#historyList li{padding:8px 4px;border-top:1px solid var(--border);cursor:pointer;font-size:.9rem}
+#historyList li:hover{background:var(--out)}
+#historyList .pair{color:var(--muted);font-size:.78rem}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.show{opacity:1}#toast.err{background:#b3261e}
